@@ -21,20 +21,21 @@ export type Database = {
           customer_name: string | null
           customer_phone: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           last_interaction: string
           recovered: boolean | null
           session_id: string | null
           total_amount: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email?: string | null
           customer_name?: string | null
           customer_phone?: string | null
           id?: string
-          items: Json
+          items: NonNullable<Json>
           last_interaction?: string
           recovered?: boolean | null
           session_id?: string | null
@@ -47,7 +48,7 @@ export type Database = {
           customer_name?: string | null
           customer_phone?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           last_interaction?: string
           recovered?: boolean | null
           session_id?: string | null
@@ -70,6 +71,7 @@ export type Database = {
           type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           cta_text?: string | null
@@ -105,7 +107,7 @@ export type Database = {
           customer_name: string
           customer_phone: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           order_id: string | null
           password: string | null
@@ -121,13 +123,14 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email?: string | null
           customer_name: string
           customer_phone: string
           id?: string
-          items: Json
+          items: NonNullable<Json>
           notes?: string | null
           order_id?: string | null
           password?: string | null
@@ -149,7 +152,7 @@ export type Database = {
           customer_name?: string
           customer_phone?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           order_id?: string | null
           password?: string | null
@@ -190,6 +193,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -228,6 +232,7 @@ export type Database = {
           school_slug: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -255,6 +260,7 @@ export type Database = {
           user_id: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -286,6 +292,7 @@ export type Database = {
           refresh_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           created_at?: string
@@ -316,6 +323,7 @@ export type Database = {
           quantity: number
           size: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -363,6 +371,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -401,6 +410,7 @@ export type Database = {
           size: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           product_id: number
@@ -451,6 +461,7 @@ export type Database = {
           variations: Json | null
           weight_g: number | null
         }
+        ComputedFields: never
         Insert: {
           allows_embroidery?: boolean | null
           category?: string | null
@@ -514,6 +525,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cpf?: string | null
           created_at?: string
@@ -545,6 +557,7 @@ export type Database = {
           metadata: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           created_at?: string
@@ -570,6 +583,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
