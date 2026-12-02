@@ -7,5 +7,5 @@
 
 # Suspicious POC orders
 - [x] Identify suspicious records and compare with catalog.
-- [ ] Reject forged cart prices and sizes across payment entrypoints; validate signed-in ownership.
-- [ ] Test and deploy protections without changing existing orders.
+- [x] Reject forged cart prices and sizes across payment entrypoints; validate signed-in ownership.
+- [x] Test and deploy protections without changing existing orders. Signed-in requests for forged POC carts rejected by all four deployed endpoints.
