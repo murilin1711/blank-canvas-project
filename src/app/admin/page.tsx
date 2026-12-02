@@ -50,6 +50,7 @@ import StockManager from "@/components/admin/StockManager";
 import { getPackageLabel } from "@/lib/packing";
 import { computePackingLayout } from "@/lib/packingLayout";
 import PackingIllustration from "@/components/PackingIllustration";
+import { adminContent } from "@/lib/admin-content";
 
 type Tab = "pedidos" | "bolsa-uniforme" | "produtos" | "feedbacks" | "financeiro" | "clientes" | "banner" | "estoque";
 
@@ -517,11 +518,7 @@ export default function AdminPage() {
     if (section === 'banner') {
       setLoadingBanner(true);
       try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const { data, error } = await (supabase as any)
-          .from('banner_slides')
-          .select('*')
-          .order('display_order', { ascending: true });
+        const { data, error } = await adminContent("banners_list");
         if (error) throw error;
         setBannerSlides(data || []);
       } catch (error) {

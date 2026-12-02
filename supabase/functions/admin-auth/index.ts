@@ -2,6 +2,8 @@
 /// <reference lib="deno.ns" />
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 
+import { issueAdminSession } from "../_shared/admin-session.ts";
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
@@ -41,7 +43,8 @@ serve(async (req: Request) => {
 
     // Generate a session token (valid for 1 hour)
     const expiresAt = Date.now() + (60 * 60 * 1000); // 1 hour from now
-    const token = btoa(`${loginType}:${expiresAt}:${crypto.randomUUID()}`);
+    if (!adminPassword) throw new Error('Configuração de servidor inválida');
+    const token = await issueAdminSession(loginType, expiresAt, adminPassword);
 
     console.log(`${loginType} login successful`);
     

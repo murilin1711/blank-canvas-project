@@ -19,8 +19,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = supabase as any;
+import { adminContent, uploadAdminImage } from "@/lib/admin-content";
 import { toast } from "sonner";
 
 interface BannerSlide {
@@ -109,9 +108,7 @@ export default function BannerManager({ slides, loading, onRefresh }: BannerMana
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${ext}`;
       const filePath = `banners/${fileName}`;
 
-      const { error: uploadError } = await supabase.storage
-        .from("product-images")
-        .upload(filePath, file);
+      const { error: uploadError } = await uploadAdminImage(filePath, file);
 
       if (uploadError) {
         toast.error("Erro ao enviar imagem");
@@ -150,14 +147,11 @@ export default function BannerManager({ slides, loading, onRefresh }: BannerMana
       };
 
       if (editingSlide) {
-        const { error } = await db
-          .from("banner_slides")
-          .update(payload)
-          .eq("id", editingSlide.id);
+        const { error } = await adminContent("banner_save", { id: editingSlide.id, values: payload });
         if (error) throw error;
         toast.success("Slide atualizado");
       } else {
-        const { error } = await db.from("banner_slides").insert(payload);
+        const { error } = await adminContent("banner_save", { values: payload });
         if (error) throw error;
         toast.success("Slide adicionado");
       }
@@ -174,7 +168,7 @@ export default function BannerManager({ slides, loading, onRefresh }: BannerMana
 
   const handleDelete = async (id: number) => {
     if (!confirm("Tem certeza que deseja excluir este slide?")) return;
-    const { error } = await db.from("banner_slides").delete().eq("id", id);
+    const { error } = await adminContent("banner_delete", { id });
     if (error) {
       toast.error("Erro ao excluir slide");
     } else {
@@ -185,11 +179,7 @@ export default function BannerManager({ slides, loading, onRefresh }: BannerMana
 
   const handleToggleActive = async (slide: BannerSlide) => {
     const newValue = !slide.is_active;
-    const { error, data } = await db
-      .from("banner_slides")
-      .update({ is_active: newValue })
-      .eq("id", slide.id)
-      .select();
+    const { error, data } = await adminContent("banner_save", { id: slide.id, values: { is_active: newValue } });
     if (error) {
       console.error("Toggle error:", error);
       toast.error(`Erro ao atualizar status: ${error.message}`);
@@ -212,14 +202,8 @@ export default function BannerManager({ slides, loading, onRefresh }: BannerMana
     // Swap display_order values
     const [orderA, orderB] = [a.display_order, b.display_order];
 
-    const { error: errA } = await db
-      .from("banner_slides")
-      .update({ display_order: orderB })
-      .eq("id", a.id);
-    const { error: errB } = await db
-      .from("banner_slides")
-      .update({ display_order: orderA })
-      .eq("id", b.id);
+    const { error: errA } = await adminContent("banner_save", { id: a.id, values: { display_order: orderB } });
+    const { error: errB } = await adminContent("banner_save", { id: b.id, values: { display_order: orderA } });
 
     if (errA || errB) {
       toast.error("Erro ao reordenar slides");

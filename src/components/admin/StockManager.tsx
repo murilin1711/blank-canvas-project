@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { adminContent } from "@/lib/admin-content";
 import { toast } from "sonner";
 import { RefreshCw, Package, RotateCcw } from "lucide-react";
 
@@ -73,9 +73,7 @@ export default function StockManager({ products }: StockManagerProps) {
 
   const loadStock = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("product_stock")
-      .select("product_id, size, quantity");
+    const { data, error } = await adminContent("stock_list");
 
     if (error) {
       toast.error("Erro ao carregar estoque");
@@ -98,10 +96,7 @@ export default function StockManager({ products }: StockManagerProps) {
     const key = stockKey(productId, size);
     setSaving((prev) => ({ ...prev, [key]: true }));
 
-    const { error } = await supabase.from("product_stock").upsert(
-      { product_id: productId, size, quantity },
-      { onConflict: "product_id,size" }
-    );
+    const { error } = await adminContent("stock_save", { rows: [{ product_id: productId, size, quantity }] });
 
     if (error) {
       toast.error(`Erro ao salvar estoque de ${size}`);
@@ -176,20 +171,14 @@ export default function StockManager({ products }: StockManagerProps) {
       return;
     }
 
-    const { error } = await supabase
-      .from("product_stock")
-      .upsert(rows, { onConflict: "product_id,size" });
+    const { error } = await adminContent("stock_save", { rows });
 
     // Remove linhas obsoletas de cada produto (tamanhos que não existem mais)
     await Promise.all(
       activeProducts.map((product) => {
         const sizes = getProductSizes(product);
         if (sizes.length === 0) return Promise.resolve();
-        return supabase
-          .from("product_stock")
-          .delete()
-          .eq("product_id", product.id)
-          .not("size", "in", `(${sizes.join(",")})`);
+        return adminContent("stock_cleanup", { productId: product.id, sizes });
       })
     );
 
@@ -225,16 +214,10 @@ export default function StockManager({ products }: StockManagerProps) {
       return;
     }
 
-    const { error } = await supabase
-      .from("product_stock")
-      .upsert(rows, { onConflict: "product_id,size" });
+    const { error } = await adminContent("stock_save", { rows });
 
     // Remove linhas de tamanhos que não existem mais neste produto
-    await supabase
-      .from("product_stock")
-      .delete()
-      .eq("product_id", product.id)
-      .not("size", "in", `(${sizes.join(",")})`);
+    await adminContent("stock_cleanup", { productId: product.id, sizes });
 
     if (error) {
       toast.error("Erro ao sincronizar estoque do produto");
