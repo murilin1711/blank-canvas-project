@@ -2,6 +2,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
+import { secureCheckout } from "../_shared/secure-checkout.ts";
+import { CheckoutValidationError } from "../_shared/catalog-cart.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -47,7 +50,7 @@ serve(async (req) => {
     const accessToken = Deno.env.get("MERCADO_PAGO_ACCESS_TOKEN");
     if (!accessToken) throw new Error("MERCADO_PAGO_ACCESS_TOKEN not configured");
 
-    const body: PixPaymentRequest = await req.json();
+    const body: PixPaymentRequest = await secureCheckout(req, await req.json());
     const { items, customerEmail, customerName, cpf, userId, shippingAddress, shipping, bolsaPaymentId, shippingMethod } = body;
 
     const cleanCpf = String(cpf ?? "").replace(/\D/g, "");
@@ -292,7 +295,7 @@ serve(async (req) => {
     console.error("[CREATE-MERCADOPAGO-PIX] Error:", error);
     return new Response(
       JSON.stringify({ error: error.message }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500 }
+      { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: error instanceof CheckoutValidationError ? error.status : 500 }
     );
   }
 });

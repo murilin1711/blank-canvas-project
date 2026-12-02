@@ -3,6 +3,9 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
+import { secureCheckout } from "../_shared/secure-checkout.ts";
+import { CheckoutValidationError } from "../_shared/catalog-cart.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -50,7 +53,7 @@ serve(async (req) => {
       apiVersion: "2025-08-27.basil",
     });
 
-    const body: CheckoutRequest = await req.json();
+    const body: CheckoutRequest = await secureCheckout(req, await req.json());
     const { items, customerEmail, customerName, shippingAddress, shipping, userId } = body;
 
     const lineItems = items.map((item) => ({
@@ -119,7 +122,7 @@ serve(async (req) => {
       JSON.stringify({ error: error.message }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 500,
+        status: error instanceof CheckoutValidationError ? error.status : 500,
       }
     );
   }

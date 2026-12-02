@@ -3,6 +3,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 
+import { secureCheckout } from "../_shared/secure-checkout.ts";
+import { CheckoutValidationError } from "../_shared/catalog-cart.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -59,7 +62,7 @@ serve(async (req) => {
       shippingAddress,
       shipping,
       userId,
-    }: CheckoutRequest = await req.json();
+    }: CheckoutRequest = await secureCheckout(req, await req.json());
 
     console.log("Creating checkout session for:", {
       customerEmail,
@@ -157,7 +160,7 @@ serve(async (req) => {
   } catch (error: any) {
     console.error("Error creating checkout session:", error);
     return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
+      status: error instanceof CheckoutValidationError ? error.status : 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }

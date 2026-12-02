@@ -3,6 +3,9 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
+import { secureCheckout } from "../_shared/secure-checkout.ts";
+import { CheckoutValidationError } from "../_shared/catalog-cart.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -57,7 +60,7 @@ serve(async (req) => {
       httpClient: Stripe.createFetchHttpClient(),
     });
 
-    const body: PaymentIntentRequest = await req.json();
+    const body: PaymentIntentRequest = await secureCheckout(req, await req.json());
     const { items, customerEmail, customerName, shippingAddress, shipping, userId, shippingMethod, bolsaPaymentId } = body;
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -295,7 +298,7 @@ serve(async (req) => {
       JSON.stringify({ error: error.message }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 500,
+        status: error instanceof CheckoutValidationError ? error.status : 500,
       }
     );
   }
