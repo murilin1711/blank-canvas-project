@@ -36,7 +36,7 @@ export function LoadingScreen({ isVisible }: LoadingScreenProps) {
         }}
       >
         <img
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
+          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
           alt="Goiás Minas Uniformes"
           className="w-48 md:w-64 h-auto object-contain origin-center"
           style={{ animation: isVisible ? 'gm-logo-enter 2.5s ease-in-out forwards' : 'none' }}

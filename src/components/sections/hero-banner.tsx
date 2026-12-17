@@ -99,7 +99,7 @@ const HeroBanner = () => {
         {slides[0].mobileUrl && (
           <source media="(max-width: 767px)" srcSet={getOptimizedImageUrl(slides[0].mobileUrl, 800)} />
         )}
-        <img src={slides[0].url} className="w-full h-full object-cover block" alt="" />
+        <img src={getOptimizedImageUrl(slides[0].url)} className="w-full h-full object-cover block" alt="" />
       </picture>
 
       {/* Camadas empilhadas — crossfade real sem piscar */}
@@ -114,7 +114,7 @@ const HeroBanner = () => {
               />
             )}
             <img
-              src={slide.url}
+              src={getOptimizedImageUrl(slide.url)}
               className="w-full h-auto block md:h-full md:object-cover md:object-top"
               alt="Banner"
               loading={index === 0 ? 'eager' : 'lazy'}

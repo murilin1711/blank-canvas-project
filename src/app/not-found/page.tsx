@@ -10,7 +10,7 @@ export default function NotFoundPage() {
 
         {/* Logo GM */}
         <img
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
+          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
           alt="Goiás Minas Uniformes"
           className="w-32 h-32 object-contain mx-auto mb-6 opacity-30"
         />

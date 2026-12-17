@@ -164,7 +164,7 @@ const Header = () => {
               <Link to="/" aria-label="Ir para a página inicial/home">
               <div className="flex items-center justify-center">
                   <img
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
                     alt="Goiás Minas Uniformes Logo"
                     className="object-contain !w-auto !h-[166px] transition-transform duration-300 hover:scale-105"
                   />
@@ -329,7 +329,7 @@ const Header = () => {
 
           <Link to="/" aria-label="Ir para a página inicial/home" className="absolute left-1/2 -translate-x-1/2 z-40">
             <img
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
+              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/ROTEIRO_EUROPA-removebg-preview-1765225025878.png"
               alt="Goiás Minas Uniformes Logo"
               className="object-contain w-[166px] h-[166px]"
             />

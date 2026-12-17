@@ -43,3 +43,4 @@ dist/
 
 # Superpowers brainstorm sessions
 .superpowers/
+.env*
